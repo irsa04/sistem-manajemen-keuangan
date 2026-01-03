@@ -26,7 +26,8 @@
             $pemasukan = mysqli_query($koneksi,"SELECT sum(transaksi_nominal) as total_pemasukan FROM transaksi WHERE transaksi_jenis='Pemasukan' and transaksi_tanggal='$tanggal'");
             $p = mysqli_fetch_assoc($pemasukan);
             ?>
-            <h4 style="font-weight: bolder"><?php echo "Rp. ".number_format($p['total_pemasukan'])." ,-" ?></h4>
+            <h4 style="font-weight: bolder"><?php echo "Rp. ".number_format($p['total_pemasukan'] ?? 0)." ,-" ?></h4>
+
             <p>Pemasukan Hari Ini</p>
           </div>
           <div class="icon">
@@ -44,7 +45,7 @@
             $pemasukan = mysqli_query($koneksi,"SELECT sum(transaksi_nominal) as total_pemasukan FROM transaksi WHERE transaksi_jenis='Pemasukan' and month(transaksi_tanggal)='$bulan'");
             $p = mysqli_fetch_assoc($pemasukan);
             ?>
-            <h4 style="font-weight: bolder"><?php echo "Rp. ".number_format($p['total_pemasukan'])." ,-" ?></h4>
+            <h4 style="font-weight: bolder"><?php echo "Rp. ".number_format($p['total_pemasukan'] ?? 0)." ,-" ?></h4>
             <p>Pemasukan Bulan Ini</p>
           </div>
           <div class="icon">
@@ -62,7 +63,8 @@
             $pemasukan = mysqli_query($koneksi,"SELECT sum(transaksi_nominal) as total_pemasukan FROM transaksi WHERE transaksi_jenis='Pemasukan' and year(transaksi_tanggal)='$tahun'");
             $p = mysqli_fetch_assoc($pemasukan);
             ?>
-            <h4 style="font-weight: bolder"><?php echo "Rp. ".number_format($p['total_pemasukan'])." ,-" ?></h4>
+            <h4 style="font-weight: bolder"><?php echo "Rp. ".number_format($p['total_pemasukan'] ?? 0)." ,-" ?></h4>
+
             <p>Pemasukan Tahun Ini</p>
           </div>
           <div class="icon">
@@ -99,9 +101,10 @@
             $pengeluaran = mysqli_query($koneksi,"SELECT sum(transaksi_nominal) as total_pengeluaran FROM transaksi WHERE transaksi_jenis='pengeluaran' and transaksi_tanggal='$tanggal'");
             $p = mysqli_fetch_assoc($pengeluaran);
             ?>
-            
-            <h4 style="font-weight: bolder"><?php echo "Rp. ".number_format($p['total_pengeluaran'])." ,-" ?></h4>
-            <p>Pengeluaran Hari Ini</p>
+
+            <h4 style="font-weight: bolder"><?php echo "Rp. ".number_format($p['total_pengeluaran'] ?? 0)." ,-" ?></h4>
+
+              <p>Pengeluaran Hari Ini</p>
           </div>
           <div class="icon">
             <i class="ion ion-stats-bars"></i>
@@ -118,8 +121,8 @@
             $pengeluaran = mysqli_query($koneksi,"SELECT sum(transaksi_nominal) as total_pengeluaran FROM transaksi WHERE transaksi_jenis='pengeluaran' and month(transaksi_tanggal)='$bulan'");
             $p = mysqli_fetch_assoc($pengeluaran);
             ?>
-            
-            <h4 style="font-weight: bolder"><?php echo "Rp. ".number_format($p['total_pengeluaran'])." ,-" ?></h4>
+
+            <h4 style="font-weight: bolder"><?php echo "Rp. ".number_format($p['total_pengeluaran'] ?? 0)." ,-" ?></h4>
             <p>Pengeluaran Bulan Ini</p>
           </div>
           <div class="icon">
@@ -137,8 +140,8 @@
             $pengeluaran = mysqli_query($koneksi,"SELECT sum(transaksi_nominal) as total_pengeluaran FROM transaksi WHERE transaksi_jenis='pengeluaran' and year(transaksi_tanggal)='$tahun'");
             $p = mysqli_fetch_assoc($pengeluaran);
             ?>
-            
-            <h4 style="font-weight: bolder"><?php echo "Rp. ".number_format($p['total_pengeluaran'])." ,-" ?></h4>
+
+            <h4 style="font-weight: bolder"><?php echo "Rp. ".number_format($p['total_pengeluaran'] ?? 0)." ,-" ?></h4>
             <p>Pengeluaran Tahun Ini</p>
           </div>
           <div class="icon">
